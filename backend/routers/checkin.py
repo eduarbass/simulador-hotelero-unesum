@@ -8,6 +8,7 @@ router = APIRouter(prefix="/api/checkin", tags=["Check-in / Check-out"])
 
 
 @router.post("/{res_id}/checkin", response_model=schemas.ReservationOut)
+@router.post("/{res_id}/checkin/", response_model=schemas.ReservationOut, include_in_schema=False)
 def do_checkin(
     res_id: int,
     db: Session = Depends(get_db),
@@ -49,6 +50,7 @@ def do_checkin(
 
 
 @router.post("/{res_id}/checkout", response_model=schemas.ReservationOut)
+@router.post("/{res_id}/checkout/", response_model=schemas.ReservationOut, include_in_schema=False)
 def do_checkout(
     res_id: int,
     db: Session = Depends(get_db),
@@ -89,7 +91,7 @@ def todays_movements(
         joinedload(models.Reservation.guest),
         joinedload(models.Reservation.room)
     ).filter(
-        models.Reservation.check_in_date == today,
+        models.Reservation.check_in_date <= today,
         models.Reservation.status.in_([
             models.ReservationStatus.CONFIRMED,
             models.ReservationStatus.CHECKED_IN
@@ -100,7 +102,6 @@ def todays_movements(
         joinedload(models.Reservation.guest),
         joinedload(models.Reservation.room)
     ).filter(
-        models.Reservation.check_out_date == today,
         models.Reservation.status == models.ReservationStatus.CHECKED_IN
     ).all()
 

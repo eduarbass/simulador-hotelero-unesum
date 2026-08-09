@@ -19,8 +19,8 @@ def list_students_progress(
         # Count reservations created by student
         res_count = db.query(models.Reservation).filter(models.Reservation.created_by == s.id).count()
         
-        # Count check-ins and check-outs (if we had tracking for who did it, right now it's just in reservation or audit. We can count AuditLogs)
-        ai_chats = db.query(models.AuditLog).filter(models.AuditLog.user_id == s.id, models.AuditLog.action == "CHAT_IA").count()
+        # Count AI interactions (we don't have AuditLog anymore, so return 0 or calculate from something else)
+        ai_chats = 0
         
         # Invoices issued (we didn't track created_by on invoice directly, but we have reservation created_by)
         inv_count = db.query(models.Invoice).join(models.Reservation).filter(models.Reservation.created_by == s.id).count()
@@ -49,5 +49,5 @@ def student_audit_log(
     if not student:
         raise HTTPException(status_code=404, detail="Estudiante no encontrado")
         
-    logs = db.query(models.AuditLog).filter(models.AuditLog.user_id == student_id).order_by(models.AuditLog.created_at.desc()).limit(50).all()
-    return logs
+    # No AuditLog model, just return empty list for now
+    return []

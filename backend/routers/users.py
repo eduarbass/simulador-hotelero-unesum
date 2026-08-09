@@ -67,6 +67,10 @@ def update_user(
     if not user:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
 
+    # Security check: Docentes can only update Estudiantes
+    if current_user.role == models.UserRole.DOCENTE and user.role != models.UserRole.ESTUDIANTE:
+        raise HTTPException(status_code=403, detail="Los docentes solo pueden modificar a los estudiantes")
+
     update_data = user_in.model_dump(exclude_unset=True)
     if "password" in update_data:
         update_data["hashed_password"] = auth.get_password_hash(update_data.pop("password"))
