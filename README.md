@@ -1,10 +1,10 @@
 # Hotel Simulator AI (UNESUM) 🏨✨
 
-Bienvenido al repositorio oficial del **Simulador Hotelero con Inteligencia Artificial** desarrollado para la Universidad Estatal del Sur de Manabí (UNESUM). Este sistema es un entorno de pruebas inmersivo (sandbox) diseñado para que los estudiantes de la carrera de Turismo practiquen la gestión hotelera, el uso de sistemas PMS (Property Management Systems) y el servicio al cliente utilizando IA.
+Bienvenido al repositorio oficial del Simulador Hotelero con Inteligencia Artificial desarrollado para la Universidad Estatal del Sur de Manabí (UNESUM). Este sistema es unentorno de pruebas inmersivo (sandbox) diseñado para que los estudiantes de la carrera deTurismo practiquen la gestión hotelera, el uso de sistemas PMS (Property ManagementSystems) y el servicio al cliente utilizando IA.
 
 ## 🚀 Tecnologías Utilizadas
 
-Este proyecto fue construido utilizando un stack moderno, robusto y escalable. Cabe destacar que **NO se utilizó Docker** para mantener la infraestructura ligera y facilitar el despliegue en servidores VPS tradicionales (usando Systemd y Nginx). Asimismo, para el motor de Inteligencia Artificial, optamos por **Google Gemini** (en lugar de Ollama) debido a su superior velocidad de respuesta y menor consumo de recursos de servidor local.
+Este proyecto ha sido desarrollado utilizando un stack tecnológico moderno, robusto yaltamente escalable. Su arquitectura está diseñada para ofrecer un rendimiento óptimo,garantizando una alta disponibilidad y tiempos de respuesta inmediatos. El módulo deInteligencia Artificial ha sido integrado de manera estructurada para asegurar simulacionesinmersivas y un procesamiento eficiente.
 
 ### 💻 Frontend (Interfaz de Usuario)
 - **React 18**: Librería principal para la construcción de interfaces interactivas.
